@@ -11,7 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
+    TextView textView;
     int contador = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,12 +24,12 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Button button= findViewById(R.id.button);
-        TextView textView=findViewById(R.id.textView);
-        button.setOnClickListener( v-> {
+        Button b = findViewById(R.id.button);
+        TextView tv = findViewById(R.id.textView);
+        tv.setText(Integer.toString(contador));
+        b.setOnClickListener(v-> {
             contador++;
-            textView.setText(Integer.toString(contador));
-
+            tv.setText(Integer.toString(contador));
         });
 
     }
