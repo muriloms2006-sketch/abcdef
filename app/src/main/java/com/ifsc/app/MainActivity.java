@@ -2,7 +2,9 @@ package com.ifsc.app;
 
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,9 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Random;
+
 public class MainActivity extends AppCompatActivity {
-    TextView textView;
-    int contador = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,10 +29,31 @@ public class MainActivity extends AppCompatActivity {
 
         Button b = findViewById(R.id.button);
         TextView tv = findViewById(R.id.textView);
-        tv.setText(Integer.toString(contador));
-        b.setOnClickListener(v-> {
-            contador++;
-            tv.setText(Integer.toString(contador));
+        EditText edmin,edmax;
+        edmin = findViewById(R.id.edMin);
+        edmax = findViewById(R.id.edMax);
+        tv.setText("");
+
+        b.setOnClickListener(v -> {
+            String smin = edmin.getText().toString();
+            String smax = edmax.getText().toString();
+            if(smin.isEmpty()){
+                edmin.setError("Informe um inteiro");
+                return;
+            }
+            if(smax.isEmpty()){
+                edmax.setError("Informe um inteiro");
+                return;
+            }
+            int min = Integer.parseInt(smin);
+            int max = Integer.parseInt(smax);
+            if(min > max){
+                Toast.makeText(this, "Defina Minimo<Maximo", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Random random = new Random();
+            int randomN = random.nextInt(min,max);
+            tv.setText(Integer.toString(randomN));
         });
 
     }
