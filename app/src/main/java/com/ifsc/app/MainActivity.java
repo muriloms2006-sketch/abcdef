@@ -1,18 +1,19 @@
-package com.ifsc.app;
+package com.example.app;
 
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.TextView;
+import android.os.PersistableBundle;
+import android.util.Log;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-    TextView textView;
-    int contador = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -23,14 +24,43 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-        Button b = findViewById(R.id.button);
-        TextView tv = findViewById(R.id.textView);
-        tv.setText(Integer.toString(contador));
-        b.setOnClickListener(v-> {
-            contador++;
-            tv.setText(Integer.toString(contador));
-        });
-
+        Toast.makeText(this, "onCreate", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onCreate");
+    }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Toast.makeText(this, "onStart", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onStart");
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Toast.makeText(this, "onResume", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onResume");
+    }
+    @Override
+    protected void onPause() {
+        super.onResume();
+        Toast.makeText(this, "onPause", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onPause");
+    }
+    @Override
+    protected void onStop() {
+        super.onResume();
+        Toast.makeText(this, "onStop", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onStop");
+    }
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Toast.makeText(this, "onRestart", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onRestart");
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Toast.makeText(this, "onDestroy", Toast.LENGTH_LONG).show();
+        Log.d("cicloDaVida", "onDestroy");
     }
 }
