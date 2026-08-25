@@ -1,16 +1,20 @@
-package com.example.app;
+package com.ifsc.app;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.os.PersistableBundle;
 import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.ifsc.app.ActivityB;
+import com.ifsc.app.R;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,6 +30,21 @@ public class MainActivity extends AppCompatActivity {
         });
         Toast.makeText(this, "onCreate", Toast.LENGTH_LONG).show();
         Log.d("cicloDaVida", "onCreate");
+
+        Button b = findViewById(R.id.button);
+        b.setOnClickListener(view -> {
+            Intent i = new Intent(this, ActivityB.class);
+            startActivity(i);
+        });
+        Button b2=findViewById(R.id.button2);
+        b.setOnClickListener(view -> {
+            EditText editText=findViewById(R.id.edText);
+            String s = editText.getText().toString();
+
+            Intent i = new Intent(this, MainActivity2.class);
+            i.putExtra("msg", s);
+            startActivity(i);
+        });
     }
     @Override
     protected void onStart() {
@@ -41,13 +60,13 @@ public class MainActivity extends AppCompatActivity {
     }
     @Override
     protected void onPause() {
-        super.onResume();
+        super.onPause();
         Toast.makeText(this, "onPause", Toast.LENGTH_LONG).show();
         Log.d("cicloDaVida", "onPause");
     }
     @Override
     protected void onStop() {
-        super.onResume();
+        super.onStop();
         Toast.makeText(this, "onStop", Toast.LENGTH_LONG).show();
         Log.d("cicloDaVida", "onStop");
     }
